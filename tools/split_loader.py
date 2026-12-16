@@ -68,8 +68,12 @@ def split(html_path, out_dir):
                "  if(!root){ root=document.createElement('section'); root.id=ID; var cs=document.currentScript; (cs&&cs.parentNode?cs.parentNode:document.body).insertBefore(root, cs||null); }\n"
                "  root.classList.add('s9-%s-page');\n"
                "  if(!root.getAttribute('data-s9-ready')){ root.innerHTML=%s; root.setAttribute('data-s9-ready','1'); }\n"
-               "  window.__s9Token=function(){ return (root.getAttribute('data-token')||window.S9_MEMBER_TOKEN||'').trim(); };\n"
-               "  if(!window.__s9Token()) console.warn('[S9] 회원 토큰이 없습니다 — <section id=\"'+ID+'\" data-token=\"…\"> 에 넣어 주세요');\n"
+               "  // 토큰: 루트의 data-token (또는 window.S9_MEMBER_TOKEN). 자리표시자 \"(회원 토큰)\" 가 그대로면 빈 값으로 봐서 페이지가 '토큰 미설정' 안내를 띄움\n"
+               "  function s9TokRaw(){ return (root.getAttribute('data-token')||window.S9_MEMBER_TOKEN||'').trim(); }\n"
+               "  function s9TokBad(t){ return !t || t.length<4 || /[()（）]|회원\\s*토큰|여기에|토큰값/.test(t); }\n"
+               "  window.__s9Token=function(){ var t=s9TokRaw(); return s9TokBad(t)?'':t; };\n"
+               "  (function(){ var t=s9TokRaw(); if(!t) console.warn('[S9] 회원 토큰이 없습니다 — <section id=\"'+ID+'\" data-token=\"…\"> 에 넣어 주세요');\n"
+               "    else if(s9TokBad(t)) console.warn('[S9] data-token 이 자리표시자 그대로입니다: \"'+t+'\" — 아임웹 코드 위젯의 data-token 을 실제 토큰(bmw_select 위젯과 같은 값)으로 바꿔 주세요'); })();\n"
                '})();\n' % (json.dumps(root_id), BRAND, json.dumps(markup, ensure_ascii=False)))
     os.makedirs(out_dir, exist_ok=True)
     css_path = os.path.join(out_dir, key + '.css'); js_path = os.path.join(out_dir, key + '.js')
