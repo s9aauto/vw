@@ -1,4 +1,4 @@
-/* S9 폭스바겐 정비제원 — 한 페이지 로더 (2026-12-16 · 20261216b)
+/* S9 폭스바겐 정비제원 — 한 페이지 로더 (2026-12-16 · 20261216c)
    아임웹 페이지 하나(s9a.co.kr/vw_select)에 아래 2줄만 두면, 주소의 ?series= 값으로 차종 번들을 골라 띄웁니다.
      <section id="s9-vw-page" data-token="(회원 토큰)"></section>
      <script src="https://cdn.jsdelivr.net/gh/s9aauto/vw@main/pages/loader.js"></script>
@@ -12,7 +12,7 @@
 (function(){
   'use strict';
   var CDN = 'https://cdn.jsdelivr.net/gh/s9aauto/vw@main/pages/';
-  var V='20261216b';   // 번들을 고칠 때마다 바꾸면 브라우저·CDN이 예전 파일을 붙잡지 않음 (?v=)
+  var V='20261216c';   // 번들을 고칠 때마다 바꾸면 브라우저·CDN이 예전 파일을 붙잡지 않음 (?v=)
   var SERIES = [
     { key:'polo',      name:'Polo 폴로' },
     { key:'golf',      name:'Golf 골프' },
