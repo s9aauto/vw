@@ -1,62 +1,52 @@
 # s9aauto/vw — 폭스바겐 정비제원 페이지 (아임웹 jsDelivr 로더용)
 
-BMW(`s9aauto/bmw`)와 같은 구조입니다. 아임웹 코드 위젯에는 **로더 2~3줄**만 두고, 실제 화면·동작(CSS·JS)은 이 저장소의 `pages/` 파일이 jsDelivr로 서빙됩니다.
-파일을 고쳐 push 한 뒤 퍼지 주소를 한 번 열면 15개 차종 페이지가 한 번에 반영됩니다 (아임웹은 손대지 않음).
+`s9aauto/bmw` · `s9aauto/benz` · `s9aauto/landrover` · `s9aauto/porsche` 와 같은 구조입니다. 아임웹 코드 위젯에는 **로더 2줄**만 두고, 실제 화면·동작(CSS·JS)은 이 저장소의 `pages/` 파일이 jsDelivr로 서빙됩니다.
+**2026-12-29부터 차종 번들은 생성물입니다.** `s9aauto/bmw` 의 공통 틀(`pages/4series.js`)에서 `tools/build_brand.py vw` 로 만듭니다 — 열람권·구독 잠금·구독자 로그인 같은 회원제 기능이 BMW·벤츠·랜드로버·포르쉐 화면과 똑같이 들어갑니다. 이 저장소의 `pages/<key>.js|css` 를 직접 고치지 마세요(다시 생성하면 덮어씁니다).
+반영은 **버전표 방식**입니다: push 한 뒤 Supabase 표 `s9_page_versions`(key `vw`)의 `v`·`ref`·`series` 만 바꾸면 즉시 반영됩니다 (아임웹·퍼지 불필요).
 
 | 폴더 | 내용 |
 |---|---|
-| `pages/<key>.css` · `pages/<key>.js` | 차종별 번들 15개 (polo · golf · jetta · passat · cc_arteon · phaeton · troc · tiguan · touareg · atlas · id4 · id5 · beetle · scirocco · eos) — 빌드 **261123_acbat_v4** (가격표 DB 로더 + 벤츠 11-09 화면 + 냉매·배터리 매칭). BMW 5시리즈 이외 19개 시리즈와 같은 단계 — 토큰 등급·잠금 카드(v5)는 **보류** |
-| `pages/loader.js` | 한 페이지 로더 — `?series=` 로 차종 번들 선택, 없으면 차종 선택 화면 (`?v=` 캐시 무력화 · `data-series-fixed`) |
+| `pages/<key>.css` · `pages/<key>.js` | 차종별 번들 15개 (polo · golf · jetta · passat · cc_arteon · phaeton · troc · tiguan · touareg · atlas · id4 · id5 · beetle · scirocco · eos) — **생성물** (`s9aauto/bmw` 의 `tools/build_brand.py vw`). 폭스바겐만의 규칙(DSG·자동 변속기 표기와 배지, 4MOTION 구동방식 판별, 할덱스·소모품 보강, DSG 견적 가격표, 세대별 차명)은 `s9aauto/bmw` 의 `tools/brands/vw.py`, 차종별 값(루트 id·시리즈 키·세대 이미지·실루엣)은 `tools/brands/vw_models.json` |
+| `pages/versions.json` | 버전표 예비본 (평소에는 Supabase `s9_page_versions` key `vw` 를 읽음) |
+| `pages/loader.js` | 한 페이지 로더 — `?series=` 로 차종 번들 선택, 없으면 차종 선택 화면 |
 | `pages/select.css` · `pages/select.js` | 폭스바겐 차종 선택 화면 (기존 vw_select 위젯 디자인·검색·탭·이미지 그대로, 링크만 `?series=`) |
-| `tools/split_loader.py` | 빌더가 만든 차종 HTML → `pages/<key>.css|js` 분리 스크립트 |
-| `tools/make_select.py` | 차종 선택 위젯 HTML → `pages/select.css|js` 변환 스크립트 (`url` → `key`) |
-| `tools/patch_tier_v5.py` · `tools/bmw5_blocks.json` | (보류 · 미적용) v4 차종 HTML → v5: BMW 5시리즈 베타 패치(토큰 등급·잠금 카드·구독자 로그인·미리 보기) 이식 스크립트. 5시리즈 베타가 끝난 뒤 그 시점의 5series.js·css 로 블록을 다시 떠서 적용 |
-| `tools/purge.html` | jsDelivr 퍼지 도우미 — 브라우저로 열고 버튼 한 번 (loader·select·15개 번들 33개 주소) |
+| `tools/` | 2026-12-15~16 분리 때 쓴 스크립트(`split_loader.py` · `make_select.py` · `patch_tier_v5.py` · `purge.html`) — 지금은 쓰지 않음. 예전 번들(원본 261123_acbat_v4)은 커밋 `25e9983` 에 남아 있음 |
 
-## 권장: 한 페이지 로더 (아임웹 페이지 1개 · 주소의 ?series= 로 차종 선택)
+## 아임웹 위젯 (페이지 1개 · 주소의 ?series= 로 차종 선택)
 ```html
 <section id="s9-vw-page" data-token="(회원 토큰)"></section>
 <script src="https://cdn.jsdelivr.net/gh/s9aauto/vw@main/pages/loader.js"></script>
 ```
-- **`data-token` 에는 실제 회원 토큰을 넣어야 합니다** — `/bmw_select` 코드 위젯의 `data-token` 과 같은 값을 그대로 복사. `(회원 토큰)` 자리표시자를 그대로 두면 서버가 그 글자를 토큰으로 받아 401이 되고, 페이지는 "토큰 미설정" 안내를 띄웁니다
 - `s9a.co.kr/vw_select?series=golf` → 골프, `?series=cc_arteon` → CC·아르테온 (`?s=golf` · `?series=vw_golf` · `?series=golf_data` · `?series=cc` · `?series=arteon` · `?series=t-roc` · `?series=id.4` · `#tiguan` 도 인식)
-- `?series=` 가 없으면 같은 자리에 **폭스바겐 차종 선택** 화면(기존 vw_select 위젯 그대로 · `select.css/js`)을 띄움 → 카드를 누르면 `?series=` 가 붙어 열림
-- 그래서 **`s9a.co.kr/vw_select` 페이지의 코드 위젯을 이 2줄로 바꾸면 끝** — 선택 화면과 15개 차종 제원이 한 페이지(`/vw_select?series=golf` …)에서 동작. 제원 화면의 "폭스바겐 차종 선택" 버튼은 `/vw_select`(선택 화면)로 돌아옴
-- `?gen=세대코드` 는 번들이 그대로 읽음 (예: `/vw_select?series=golf&gen=mk8`)
-- 차종 전용 페이지로 쓰려면 `<section id="s9-vw-page" data-series-fixed="golf" data-token="…">` 처럼 `data-series-fixed` 를 두면 주소와 상관없이 그 차종
-- `loader.js` 안의 `V`(예 `20261216a`)를 바꾸면 번들·선택 화면 파일을 새 주소(`?v=`)로 읽으므로 번들 수정 후 퍼지가 필요 없음 — `loader.js` 자체를 고쳤을 때만 퍼지
-- 차종 카드의 이미지·연식 문구는 `select.js` 의 `vwModels` 에서 고침 (또는 원본 위젯 HTML 수정 → `tools/make_select.py`)
-- `loader.js` 가 `pages/<key>.css|js` 를 불러오므로 차종 번들을 바꿔도 아임웹은 그대로. 차종을 추가할 때만 `loader.js` 의 SERIES 목록에 한 줄 추가
+- `?gen=세대코드` 로 처음 보일 세대를 지정할 수 있음 (예: `/vw_select?series=golf&gen=mk7`)
+- `?series=` 가 없으면 같은 자리에 **폭스바겐 차종 선택** 화면(`select.css/js`)을 띄움 → 카드를 누르면 `?series=` 가 붙어 열림. 제원 화면의 "폭스바겐 차종 선택" 버튼은 같은 페이지(`?series=` 없이)로 돌아옴
+- 차종 카드의 이미지·연식 문구는 `select.js` 의 `vwModels` 에서 고침. 차종을 추가할 때만 `loader.js` 의 SERIES 와 `select.js` 에 한 줄씩 추가
+- **회원 토큰은 저장소에 없습니다.** 루트 `<section>` 의 `data-token` 으로 넣습니다. 공개 저장소이므로 토큰·관리자 키는 절대 커밋하지 않습니다.
 
-## (대안) 차종별 페이지 로더 (아임웹 페이지 15개 · 차종마다 `<key>` 와 루트 id 만 다름)
-```html
-<section id="s9-vw-golf-page" data-token="(회원 토큰)"></section>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/s9aauto/vw@main/pages/golf.css">
-<script src="https://cdn.jsdelivr.net/gh/s9aauto/vw@main/pages/golf.js"></script>
-```
-| key | 루트 id | 아임웹 페이지 |
+| key | 루트 id | Supabase series |
 |---|---|---|
-| polo · golf · jetta · passat · phaeton | `s9-vw-polo-page` … `s9-vw-phaeton-page` | `/polo_data` … `/phaeton_data` |
-| cc_arteon | `s9-vw-cc-arteon-page` | `/cc_arteon_data` |
-| troc · tiguan · touareg · atlas | `s9-vw-troc-page` … `s9-vw-atlas-page` | `/troc_data` … `/atlas_data` |
-| id4 · id5 | `s9-vw-id4-page` · `s9-vw-id5-page` | `/id4_data` · `/id5_data` |
-| beetle · scirocco · eos | `s9-vw-beetle-page` … `s9-vw-eos-page` | `/beetle_data` … `/eos_data` |
+| polo · golf · jetta · passat · phaeton | `s9-vw-polo-page` … `s9-vw-phaeton-page` | vw_polo … vw_phaeton |
+| cc_arteon | `s9-vw-cc-arteon-page` | vw_cc_arteon |
+| troc · tiguan · touareg · atlas | `s9-vw-troc-page` … `s9-vw-atlas-page` | vw_troc … vw_atlas |
+| id4 · id5 | `s9-vw-id4-page` · `s9-vw-id5-page` | vw_id4 · vw_id5 |
+| beetle · scirocco · eos | `s9-vw-beetle-page` … `s9-vw-eos-page` | vw_beetle … vw_eos |
 
-- **회원 토큰은 저장소에 없습니다.** 루트 `<section>` 의 `data-token` 으로 넣습니다 (없으면 콘솔 경고 + 데이터 조회 실패).
-- 루트 `<section>` 을 빼먹으면 스크립트가 제자리에 만들지만, 토큰을 넣으려면 직접 두는 쪽이 맞습니다.
+## 회원제 (2026-12-29)
+- 로그인하지 않은 방문자: 제원·소모품·오일 용량과 트러블노트 제목·간략 설명은 보이고, 작업시간·클리닝·매뉴얼·가격표·트러블노트 원인/해결은 잠김 → 구독 안내와 구독자 로그인. (예전의 '맛보기 3대'는 없음)
+- 정기구독 회원(아임웹 'S9 정기 구독' 그룹): 사이트에 로그인만 하면 전부 열림. 열람권 회원: S9 로그인 후 차종을 열 때 열람권 1건 사용(같은 날 다시 열면 차감 없음, BMW·벤츠·랜드로버·포르쉐와 같은 통장).
+- 잠금은 서버가 합니다(`tier.ts` 의 `STRICT_PREFIXES` 에 `vw_`).
+
+## 가격표
+- 내장 가격표: 엔진오일·냉각수·에어컨·배터리 + DSG DQ250(광명점 견적 2026-11). 그 밖의 변속기·디퍼런셜·트랜스퍼·할덱스는 가격 미확정이라 '준비중'.
+- 'S9 가격표 관리자'(브랜드 vw)에서 고친 가격은, 가격표 서버가 예전 공용 키만 받기 때문에 폭스바겐 페이지(무료 키)에는 아직 내려오지 않습니다 → 지금은 내장 가격표가 보입니다. 가격을 바꿀 때는 `tools/brands/vw.py` 의 `PRICE_TDT` 도 같이 고쳐 다시 생성해야 합니다.
 
 ## 수정 → 반영 순서
-1. 원본(차종 HTML `vw_<key>_supabase_token_261123_acbat_v4.html` · 비공개 보관)에서 고치고 재빌드
-2. `python3 tools/split_loader.py --out pages dist/vw_*.html` (선택 화면을 고쳤으면 `python3 tools/make_select.py --out pages src/vw_select_<날짜>.html`)
-3. `loader.js` 의 `V` 를 새 값으로 (예 `20261217a`) → `git add pages && git commit && git push`
-4. 퍼지(캐시 비우기) — `tools/purge.html` 을 브라우저로 열고 버튼 한 번 (또는 `https://purge.jsdelivr.net/gh/s9aauto/vw@main/pages/loader.js` 등 바꾼 파일 주소를 하나씩 열기). 안 하면 최대 12시간 뒤 반영
-5. 되돌리기: GitHub 에서 이전 커밋으로 revert 후 다시 퍼지
-
-## 토큰 등급 (catalog v21 · 2026-12-15 이후) — 지금 번들(v4)의 동작
-- 서버(`catalog`)가 토큰 등급(free · basic · full · S9 회원 로그인)으로 내용을 나눠 보냅니다. 지금 번들은 BMW 5시리즈 이외 19개 시리즈와 같은 단계라, **무료 공용 토큰(`bmw-public-free`)이면 기본제원·소모품·오일·용량은 보이고 작업시간·클리닝·고장수리는 비어 보이며 가격표는 내장(11-23) 값**입니다(잠금 카드·로그인 없음). 옛 공용 토큰(S9_AI_TEST_TOKEN)·전체 등급이면 전부 보입니다.
-- 잠금/가입 안내 카드·구독자 로그인·미리 보기 3대·'이 차종 열기'는 **BMW 5시리즈 베타가 완성된 뒤** 15개 차종에 적용 예정 (`tools/patch_tier_v5.py` · 2026-12-16 시점 이식본은 테스트까지 마친 상태로 보류)
+1. `s9aauto/bmw` 에서 공통 틀(`pages/4series.js`) 또는 폭스바겐 규칙(`tools/brands/vw.py` · `vw_models.json`)을 고침
+2. `python3 tools/build_brand.py vw ../vw/pages --tag <판 이름>` → `node tools/test_brand.js vw ../vw/pages --deep`
+3. 이 저장소에 커밋·푸시 → 그 커밋 SHA(40자)를 Supabase 표 `s9_page_versions`(key `vw`)의 `ref` 에, 판 이름을 `v`·`series` 에 넣음 — 즉시 반영, 퍼지 불필요 (`pages/versions.json` 과 `loader.js` 내장값은 예비)
+4. `loader.js` 자체를 고쳤을 때만 퍼지 한 번: `https://purge.jsdelivr.net/gh/s9aauto/vw@main/pages/loader.js`
+5. 되돌리기: 버전표의 `ref`·`v` 를 이전 값으로 (예전 화면으로는 커밋 `25e9983` — 단, 서버 잠금 뒤에는 무료 정보만 나오고 로그인 화면이 없음)
 
 ## 데이터·서버
-- Supabase 프로젝트 Edge Function: `catalog`(제원·소모품·오일·작업시간) · `labor-search` · `method-docs`(작업 매뉴얼·작업영상) · `known-issues`(트러블노트) · `catalog-prices`(가격표 · 관리자 페이지에서 수정) · `ai-search`
-- 데이터·가격 수정은 Supabase 표 / 가격표 관리자 페이지에서 직접 → 페이지 즉시 반영 (페이지 파일 수정 불필요)
-- `catalog` 는 2026-12-15 부터 토큰 등급으로 내용을 나눠 보냅니다 (위 '토큰 등급')
+- Supabase Edge Function: `catalog`(제원·소모품·오일·작업시간) · `labor-search`(고장수리 작업시간 검색) · `labor-summary` · `method-docs`(작업 매뉴얼·작업영상) · `known-issues`(트러블노트) · `catalog-prices`(가격표) · `my-status` · `ai-search` · `page-versions`(버전표)
+- 데이터 수정은 Supabase 표에서 직접 → 페이지 즉시 반영 (페이지 파일 수정 불필요)

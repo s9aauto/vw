@@ -1,4 +1,4 @@
-/* S9 폭스바겐 정비제원 페이지 — id4 (원본 vw_id4_supabase_token_261123_acbat_v4.html · 분리 2026-12-16) */
+/* S9 폭스바겐 정비제원 페이지 — id4 (BMW 4series.css 에서 생성 20261229a · s9aauto/bmw tools/build_brand.py) */
     @font-face{font-family:'GmarketSansBold';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
     @font-face{font-family:'GmarketSansMedium';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
     @font-face{font-family:'GmarketSansLight';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
@@ -158,6 +158,14 @@
     .s9-ai-m.ai .li{display:flex;gap:6px;margin:2px 0}
     .s9-ai-m.ai .li::before{content:"·";color:#c7a54b;font-weight:700}
     .s9-ai-m.err{align-self:flex-start;background:#fff7ed;color:#b45309;border:1px solid #fde6c8;font-size:12.5px}
+    /* [261226] AI 답변 등급 배지 — 서버 coverage: data(등록값)·sib(형제 차종 준용)·est(AI 추정 미검증)·none */
+    .s9-ai-cov{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px;padding:0 0 7px;border-bottom:1px dashed #e3ece6}
+    .s9-ai-cov-b{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;line-height:1.6}
+    .s9-ai-cov.data .s9-ai-cov-b{background:#e6f4ec;color:#0b5d3b;border:1px solid #b9dfc8}
+    .s9-ai-cov.sib .s9-ai-cov-b{background:#fff6e0;color:#8a6d2f;border:1px solid #efd9a4}
+    .s9-ai-cov.est .s9-ai-cov-b{background:#fdecec;color:#b91c1c;border:1px solid #f5c2c2}
+    .s9-ai-cov.none .s9-ai-cov-b{background:#f3f4f6;color:#4b5563;border:1px solid #e5e7eb}
+    .s9-ai-cov-f{font-size:11px;color:#6b7280}
     .s9-ai-hello{font-size:12.5px;color:#4b5563;line-height:1.7;background:#fff;border:1px dashed #cfe0d6;border-radius:12px;padding:12px 14px}
     .s9-ai-hello b{color:#073f2a}
     .s9-ai-chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -189,34 +197,32 @@
     .s9-pm-brnote{margin-top:10px;font-size:11.5px;font-weight:600;padding:8px 11px;border-radius:8px;line-height:1.4}
     .s9-pm-brnote.sep{background:#fff7ed;color:#b45309;border:1px solid #fde6c8}
     .s9-pm-brnote.inc{background:#ecfdf5;color:#047857;border:1px solid #c7efdc}
-/* ── DSG 오일 교환 가격표 · 견적서 디자인 (2026-11-23) ── */
-.s9-pm-card.s9-wide{max-width:470px}
-.s9-est-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border:1.5px solid #073f2a;border-radius:10px;background:#f3faf6;margin-bottom:12px}
-.s9-est-k{display:block;font-size:12px;font-weight:700;color:#073f2a;letter-spacing:.05em}
-.s9-est-k2{display:block;font-size:10.5px;color:#6b7280;margin-top:3px}
-.s9-est-sum-v{font-size:23px;font-weight:700;color:#073f2a;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-.s9-est-sum-v small{font-size:13px;margin-left:2px;font-weight:600}
-.s9-est-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;table-layout:fixed}
-.s9-est-tbl col.c1{width:auto}.s9-est-tbl col.c2,.s9-est-tbl col.c3{width:84px}
-.s9-est-tbl th{font-size:11px;font-weight:600;color:#fff;background:#0b5d3b;padding:7px 9px;text-align:right;white-space:nowrap}
-.s9-est-tbl th:first-child{text-align:left;border-radius:6px 0 0 6px}
-.s9-est-tbl th:last-child{border-radius:0 6px 6px 0}
-.s9-est-tbl td{padding:9px 9px;border-bottom:1px dashed #d9dee3;text-align:right;color:#111827;font-weight:600;vertical-align:top;white-space:nowrap}
-.s9-est-tbl td:first-child{text-align:left;font-weight:400;color:#374151;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-.s9-est-tbl td.dash{color:#c4c8cf;font-weight:400}
-.s9-est-no{display:inline-block;font-size:10.5px;letter-spacing:.03em;color:#073f2a;background:#fff8e8;border:1px solid #efd9a3;border-radius:4px;padding:1px 6px;margin:0 0 3px;line-height:1.5}
-.s9-est-nm{display:block;line-height:1.4}
-.s9-est-q{display:block;font-size:11px;color:#6b7280;margin-top:2px}
-.s9-est-time{display:inline-block;margin-left:6px;font-size:10.5px;color:#a8862d;background:#fff8e8;border-radius:4px;padding:1px 6px;vertical-align:1px}
-.s9-est-tbl tfoot td{border-bottom:none;padding:7px 9px;color:#4b5563;font-weight:500;white-space:nowrap}
-.s9-est-tbl tfoot td:first-child{color:#6b7280;font-weight:400}
-.s9-est-tbl tfoot tr.s9-est-sub td{border-top:1.5px solid #0b5d3b;padding-top:10px;color:#073f2a;font-weight:700}
-.s9-est-tbl tfoot tr.s9-est-tot td{border-top:1px solid #e5e7eb;padding-top:10px;font-size:14.5px;color:#073f2a;font-weight:700}
-.s9-est-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px;font-size:11px;color:#9ca3af}
-.s9-est-tag{font-weight:700;color:#a8862d;background:#fff8e8;border:1px solid #efd9a3;border-radius:999px;padding:2px 9px}
-.s9-est-soon{padding:24px 12px;text-align:center;font-size:12.5px;color:#9ca3af;background:#f9fafb;border:1px dashed #e5e7eb;border-radius:8px;line-height:1.7}
-.s9-est-soon b{color:#073f2a;font-weight:700}
-@media (max-width:420px){.s9-est-tbl col.c2,.s9-est-tbl col.c3{width:72px}.s9-est-tbl td,.s9-est-tbl th{padding-left:6px;padding-right:6px}.s9-est-sum-v{font-size:20px}}
+    .s9-pm-card.s9-est-card{max-width:470px}
+    .s9-est-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border:1.5px solid #073f2a;border-radius:10px;background:#f3faf6;margin-bottom:12px}
+    .s9-est-k{display:block;font-size:12px;font-weight:700;color:#073f2a;letter-spacing:.05em}
+    .s9-est-k2{display:block;font-size:10.5px;color:#6b7280;margin-top:3px}
+    .s9-est-sum-v{font-size:23px;font-weight:700;color:#073f2a;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+    .s9-est-sum-v small{font-size:13px;margin-left:2px;font-weight:600}
+    .s9-est-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;table-layout:fixed}
+    .s9-est-tbl col.c1{width:auto}.s9-est-tbl col.c2,.s9-est-tbl col.c3{width:84px}
+    .s9-est-tbl th{font-size:11px;font-weight:600;color:#fff;background:#0b5d3b;padding:7px 9px;text-align:right;white-space:nowrap}
+    .s9-est-tbl th:first-child{text-align:left;border-radius:6px 0 0 6px}
+    .s9-est-tbl th:last-child{border-radius:0 6px 6px 0}
+    .s9-est-tbl td{padding:9px 9px;border-bottom:1px dashed #d9dee3;text-align:right;color:#111827;font-weight:600;vertical-align:top;white-space:nowrap}
+    .s9-est-tbl td:first-child{text-align:left;font-weight:400;color:#374151;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+    .s9-est-tbl td.dash{color:#c4c8cf;font-weight:400}
+    .s9-est-no{display:inline-block;font-size:10.5px;letter-spacing:.03em;color:#073f2a;background:#fff8e8;border:1px solid #efd9a3;border-radius:4px;padding:1px 6px;margin:0 0 3px;line-height:1.5}
+    .s9-est-nm{display:block;line-height:1.4}
+    .s9-est-q{display:block;font-size:11px;color:#6b7280;margin-top:2px}
+    .s9-est-time{display:inline-block;margin-left:6px;font-size:10.5px;color:#a8862d;background:#fff8e8;border-radius:4px;padding:1px 6px;vertical-align:1px}
+    .s9-est-tbl tfoot td{border-bottom:none;padding:7px 9px;color:#4b5563;font-weight:500;white-space:nowrap}
+    .s9-est-tbl tfoot td:first-child{color:#6b7280;font-weight:400}
+    .s9-est-tbl tfoot tr.s9-est-sub td{border-top:1.5px solid #0b5d3b;padding-top:10px;color:#073f2a;font-weight:700}
+    .s9-est-tbl tfoot tr.s9-est-tot td{border-top:1px solid #e5e7eb;padding-top:10px;font-size:14.5px;color:#073f2a;font-weight:700}
+    .s9-est-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px;font-size:11px;color:#9ca3af}
+    .s9-est-tag{font-weight:700;color:#a8862d;background:#fff8e8;border:1px solid #efd9a3;border-radius:999px;padding:2px 9px}
+    .s9-est-soon{padding:24px 12px;text-align:center;font-size:12.5px;color:#9ca3af;background:#f9fafb;border:1px dashed #e5e7eb;border-radius:8px;line-height:1.7}
+    .s9-est-soon b{color:#073f2a;font-weight:700}
     .s9-fx-card{max-width:440px}
     .s9-fx-to{font-size:12.5px;color:#374151;margin-bottom:10px}
     .s9-fx-to b{color:#0b5d3b}
@@ -230,6 +236,54 @@
     .s9-fx-b2:hover{background:#e5e7eb}
     .s9-dv-ov{position:fixed;inset:0;background:rgba(15,23,42,.7);display:none;align-items:center;justify-content:center;z-index:100000;padding:14px}
     .s9-dv-ov.on{display:flex}
+    /* ── [작업영상] Vimeo/YouTube 플레이어 모달 · 카드 목록 · 버튼 ── */
+    .s9-vd-ov{position:fixed;inset:0;background:rgba(15,23,42,.84);display:none;align-items:center;justify-content:center;z-index:100001;padding:14px}
+    .s9-vd-ov.on{display:flex}
+    .s9-vd-box{background:#0b1220;border-radius:12px;width:100%;max-width:960px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .s9-vd-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#073f2a;color:#fff;flex:none}
+    .s9-vd-ttl{font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .s9-vd-r{display:flex;align-items:center;flex:none;gap:8px}
+    .s9-vd-open{color:#fff;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:5px 9px;white-space:nowrap}
+    .s9-vd-x{border:none;background:rgba(255,255,255,.18);color:#fff;width:30px;height:30px;border-radius:7px;font-size:20px;line-height:1;cursor:pointer}
+    .s9-vd-x:hover{background:rgba(255,255,255,.32)}
+    .s9-vd-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+    .s9-vd-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    @supports not (aspect-ratio:16/9){ .s9-vd-wrap{height:0;padding-bottom:56.25%} }
+    .s9-vd-foot{padding:8px 14px 10px;color:#cbd5e1;font-size:12px;line-height:1.5}
+    .s9-method.s9-vbtn{background:#fff7ed;border-color:#f0c9a0;color:#9a5b12}
+    #s9-vw-id4-page .s9-method.s9-vbtn::before{content:'\25B6';font-size:9px;margin-right:5px}
+    .s9-method.s9-vbtn:hover{background:#c2410c;border-color:#c2410c;color:#fff}
+    .s9-labor-tbl .s9-mbtns.s9-mb2{flex-wrap:wrap}
+    #s9-vw-id4-page .s9-vlist{padding:12px 22px 0}.s9-vlist:empty{display:none}   /* 페이지 리셋(#id *{padding:0})보다 우선하도록 id 접두 */
+    #s9-vw-id4-page .s9-vlist-hd{font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;font-size:14px;margin:0 0 8px;color:var(--green,#0b5d3b)}
+    #s9-vw-id4-page .s9-vlist-hd .c{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:9px;background:#c2410c;color:#fff;font-size:11px;line-height:18px;text-align:center}
+    #s9-vw-id4-page .s9-vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:12px}
+    #s9-vw-id4-page .s9-vcard{display:flex;gap:10px;align-items:center;padding:8px;min-width:0;max-width:100%;overflow:hidden;border:1px solid #e5e7eb;border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:.14s}
+    .s9-vcard:hover{border-color:var(--gold,#c7a54b);box-shadow:0 2px 10px rgba(0,0,0,.07)}
+    .s9-vthumb{flex:none;width:112px;height:63px;border-radius:7px;background:#0f172a center/cover no-repeat;position:relative;overflow:hidden}
+    .s9-vthumb::after{content:'\25B6';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+    #s9-vw-id4-page .s9-vdur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.72);color:#fff;font-size:10.5px;padding:1px 5px;border-radius:4px;z-index:1}
+    .s9-vtx{flex:1;min-width:0;font-size:13px;line-height:1.4}.s9-vtx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#s9-vw-id4-page .s9-vsub{display:block;color:#64748b;font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    @media(max-width:760px){ #s9-vw-id4-page .s9-vlist{padding:10px 12px 0} #s9-vw-id4-page .s9-vcards{grid-template-columns:1fr} }
+    /* ── [작업영상 탭 · 띠] ── */
+    #s9-vw-id4-page .s9-vstrip{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border:1px solid #f0c9a0;border-radius:10px;background:#fff7ed;color:#9a5b12;font:inherit;font-size:13px;cursor:pointer;text-align:left;min-width:0;transition:.14s}
+    #s9-vw-id4-page .s9-vstrip:hover{background:#ffedd5;border-color:#e8a96a}
+    #s9-vw-id4-page .s9-vstrip b{font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;white-space:nowrap;flex:none}
+    #s9-vw-id4-page .s9-vstrip .c{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:#c2410c;color:#fff;font-size:11px;line-height:18px;text-align:center;flex:none}
+    #s9-vw-id4-page .s9-vstrip .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7c4a12}
+    #s9-vw-id4-page .s9-vstrip .go{flex:none;white-space:nowrap;font-size:12px;color:#c2410c}
+    #s9-vw-id4-page .s9-vpanel{padding:14px 22px 18px}
+    #s9-vw-id4-page .s9-vpanel .s9-vq{width:100%;height:38px;border:1px solid #d1d5db;border-radius:8px;padding:0 12px;margin-bottom:12px;font:inherit;font-size:14px}
+    #s9-vw-id4-page .s9-vpanel .s9-vq:focus{outline:none;border-color:var(--gold,#c7a54b);box-shadow:0 0 0 3px rgba(199,165,75,.18)}
+    #s9-vw-id4-page .s9-vpanel .s9-vcards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-bottom:0}
+    #s9-vw-id4-page .s9-vpanel .s9-vcard{align-items:flex-start}
+    #s9-vw-id4-page .s9-vpanel .s9-vthumb{width:144px;height:81px}
+    #s9-vw-id4-page .s9-vpanel .s9-vtx b{white-space:normal;line-height:1.35;max-height:2.7em;overflow:hidden}
+    #s9-vw-id4-page .s9-vpanel .s9-vsub{white-space:normal}
+    #s9-vw-id4-page .s9-vpanel .s9-vnote{display:block;color:#9a5b12;font-size:11.5px;margin-top:3px}
+    #s9-vw-id4-page .s9-vpanel .s9-vempty{padding:22px 4px;color:#9aa3ad;font-size:13px}
+    #s9-vw-id4-page .s9-vcard.s9-hide{display:none}
+    @media(max-width:760px){ #s9-vw-id4-page .s9-vpanel{padding:12px 12px 16px} #s9-vw-id4-page .s9-vpanel .s9-vcards{grid-template-columns:1fr} #s9-vw-id4-page .s9-vstrip .go{display:none} }
     .s9-dv-box{background:#fff;border-radius:12px;width:100%;max-width:900px;height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
     .s9-dv-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#073f2a;color:#fff;flex:none}
     .s9-dv-ttl{font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;font-weight:700}
@@ -357,7 +411,7 @@
 
     /* =====================================================================
      * 7시리즈 공통 디자인 적용 (후순위 병합) — 겹치는 셀렉터는 공통값 우선,
-     * 5시리즈 고유 컴포넌트(가격/수정요청/작업방법뷰)는 그대로 보존됨.
+     * 4시리즈 고유 컴포넌트(가격/수정요청/작업방법뷰)는 그대로 보존됨.
      * ===================================================================== */
     @font-face{font-family:'GmarketSansBold';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
     @font-face{font-family:'GmarketSansMedium';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
@@ -441,6 +495,112 @@
       letter-spacing:.03em;padding:7px 18px;border-bottom:1px solid rgba(11,93,59,.12)}
     #s9-vw-id4-page .s9-grp{cursor:pointer;user-select:none}
     #s9-vw-id4-page .s9-cgrp td{background:var(--green-light);font-family:var(--med);color:var(--green-dark);font-size:12.5px;letter-spacing:.03em;padding:7px 18px;border-bottom:1px solid rgba(11,93,59,.12)}
+    /* [261226] 형제 차종·같은 엔진 준용 참고 구간 — [261226b] "현재 차량에는 없음"을 크게, 그 아래 "근접 참고값" 설명 */
+    #s9-vw-id4-page .s9-cgrp.s9-fbhead td{background:#fff6dc;color:#6b4f12;border-top:2px solid #e3c784;border-bottom:1px solid #efe2bd;padding:14px 18px 13px;box-shadow:inset 5px 0 0 #d97706;letter-spacing:0}
+    #s9-vw-id4-page .s9-cgrp.s9-fbhead2 td{background:#f4f5f7;color:#4b5563;border-top:2px solid #d9dee3;border-bottom:1px solid #e5e7eb;box-shadow:inset 5px 0 0 #9ca3af}
+    #s9-vw-id4-page .s9-fbbox{display:block;max-width:980px}
+    #s9-vw-id4-page .s9-fbbox-t{display:flex;align-items:flex-start;gap:9px;font-family:var(--bold);font-size:16px;line-height:1.4;color:#7c2d12;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
+    #s9-vw-id4-page .s9-fbbox-t b{font-family:inherit;color:#431407}
+    #s9-vw-id4-page .s9-fbbox-t u{text-decoration:underline;text-decoration-color:#f59e0b;text-decoration-thickness:3px;text-underline-offset:3px}
+    #s9-vw-id4-page .s9-fbbox-i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#c2410c;color:#fff;font-family:var(--bold);font-size:15px;line-height:22px;text-align:center;margin-top:1px}
+    #s9-vw-id4-page .s9-fbbox-s{margin-top:8px;font-family:var(--med);font-size:13.5px;line-height:1.55;color:#6b4f12;word-break:keep-all;overflow-wrap:anywhere}
+    #s9-vw-id4-page .s9-fbbox-s b{font-family:var(--bold);color:#5a3f0a}
+    #s9-vw-id4-page .s9-fbhead2 .s9-fbbox-s{color:#4b5563}
+    #s9-vw-id4-page .s9-fbhead2 .s9-fbbox-s b{color:#374151}
+    #s9-vw-id4-page .s9-fbhead-t{display:inline-block;padding:2px 9px;border-radius:20px;background:#c7a54b;color:#fff;font-size:11px;letter-spacing:.02em;margin-right:8px;vertical-align:middle;white-space:nowrap}
+    #s9-vw-id4-page .s9-fbhead2 .s9-fbhead-t{background:#6b7280}
+    #s9-vw-id4-page .s9-fbhead .s9-grp-cnt{background:#8a6d2f;margin-left:8px}
+    #s9-vw-id4-page .s9-fbhead2 .s9-grp-cnt{background:#6b7280}
+    #s9-vw-id4-page .s9-fbhead-n{display:block;margin-top:5px;font-family:inherit;font-size:11.5px;letter-spacing:0;color:#8a6d2f;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+    #s9-vw-id4-page .s9-fbhead2 .s9-fbhead-n{color:#6b7280}
+    @media (max-width:640px){ #s9-vw-id4-page .s9-fbbox-t{font-size:14.5px} #s9-vw-id4-page .s9-fbbox-s{font-size:12.5px} }
+    /* [261226b] 오일·용량 비고: 2줄까지만 보이고 누르면 전체 (마우스 올리면 전체 문구) */
+    #s9-vw-id4-page .s9-fnote-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;cursor:default}
+    #s9-vw-id4-page .s9-fnote-t.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+    #s9-vw-id4-page table.s9-fluids th:nth-child(5){width:40%}   /* 비고 칸을 넉넉히 — 함축한 비고가 한 줄에 들어가게 */
+    /* [261226c] 2층 — 고장수리 검색 결과 AI 요약 카드 (표 맨 위 한 줄) + 추천 행 표시 */
+    #s9-vw-id4-page tr.s9-aisum td{background:#f3faf6;border-bottom:1px solid rgba(11,93,59,.14);padding:12px 18px}
+    #s9-vw-id4-page tr.s9-aisum:hover td{background:#f3faf6}
+    #s9-vw-id4-page .s9-aisum-box{display:flex;gap:12px;align-items:flex-start;max-width:980px}
+    #s9-vw-id4-page .s9-aisum-i{flex:0 0 auto;font-family:var(--bold);font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;background:var(--green-dark);color:#f7dfa0;margin-top:2px}
+    #s9-vw-id4-page .s9-aisum-b{flex:1 1 auto;min-width:0}
+    #s9-vw-id4-page .s9-aisum-t{font-size:13.5px;line-height:1.65;color:#1f2937;word-break:keep-all;overflow-wrap:anywhere}
+    #s9-vw-id4-page tr.s9-aisum.ld .s9-aisum-t{color:#6b7280;font-size:12.5px;line-height:1.6}
+    #s9-vw-id4-page .s9-aisum-cov{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:20px;background:#fff3cd;color:#8a6d2f;border:1px solid #efd9a4;font-size:11px;font-family:var(--med);vertical-align:middle}
+    #s9-vw-id4-page .s9-aisum-c{margin-top:5px;font-size:12px;color:#8a6d2f}
+    #s9-vw-id4-page .s9-aisum-r{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:9px}
+    #s9-vw-id4-page .s9-aisum-p{font-family:var(--med);font-size:12px;padding:4px 11px;border-radius:20px;border:1px solid rgba(11,93,59,.28);background:#fff;color:var(--green-dark);cursor:pointer;transition:.14s;max-width:100%;white-space:normal;text-align:left}
+    #s9-vw-id4-page .s9-aisum-p b{font-family:var(--bold);color:var(--gold-dark);margin-left:3px}
+    #s9-vw-id4-page .s9-aisum-p:hover{background:var(--green);color:#fff;border-color:var(--green)}
+    #s9-vw-id4-page .s9-aisum-p:hover b{color:#f7dfa0}
+    #s9-vw-id4-page .s9-aisum-p.sib{border-color:#efd9a4;color:#8a6d2f;background:#fffaf0}
+    #s9-vw-id4-page .s9-aisum-p.sib:hover{background:#c7a54b;border-color:#c7a54b;color:#fff}
+    #s9-vw-id4-page .s9-aisum-more{margin-left:auto;font-family:var(--med);font-size:12.5px;padding:4px 4px;border:none;background:transparent;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    #s9-vw-id4-page .s9-aisum-more:hover{color:var(--green-dark)}
+    #s9-vw-id4-page .s9-aisum-n{flex-basis:100%;font-size:11px;color:#9aa3ad;margin-top:2px}
+    #s9-vw-id4-page .s9-aisum-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:middle;animation:s9pulse .9s infinite alternate}
+    @keyframes s9pulse{from{opacity:.25}to{opacity:1}}
+    #s9-vw-id4-page tr.s9-lrow.s9-pick td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+    #s9-vw-id4-page tr.s9-flash td{animation:s9flash 1.6s ease-out}
+    @keyframes s9flash{0%{background:#fff0bf}100%{background:transparent}}
+    @media (max-width:640px){ #s9-vw-id4-page .s9-aisum-more{margin-left:0} }
+    /* [261226d] 데이터 현황 · 내 요청 탭 */
+    #s9-vw-id4-page .s9-st{padding:18px 22px 26px}
+    #s9-vw-id4-page .s9-st-empty{padding:28px 22px;color:#6b7280;font-size:13.5px}
+    #s9-vw-id4-page .s9-st-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:20px 0 8px;font-family:var(--bold);font-size:14px;color:var(--green-dark)}
+    #s9-vw-id4-page .s9-st-h:first-child{margin-top:0}
+    #s9-vw-id4-page .s9-st-h span{font-family:var(--med);font-size:12px;color:#8a949e}
+    #s9-vw-id4-page .s9-st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+    #s9-vw-id4-page .s9-st-tile{background:var(--green-light);border:1px solid rgba(11,93,59,.12);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+    #s9-vw-id4-page .s9-st-tile b{font-family:var(--bold);font-size:22px;color:var(--green-dark);line-height:1.1}
+    #s9-vw-id4-page .s9-st-tile span{font-family:var(--med);font-size:12.5px;color:#374151}
+    #s9-vw-id4-page .s9-st-tile small{font-size:11px;color:#8a949e;line-height:1.4;word-break:keep-all}
+    #s9-vw-id4-page .s9-st-tile.warn{background:#fff6dc;border-color:#e3c784}
+    #s9-vw-id4-page .s9-st-tile.warn b{color:#9a3412}
+    #s9-vw-id4-page .s9-st-tile.warn small{color:#8a6d2f}
+    #s9-vw-id4-page .s9-st-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    #s9-vw-id4-page .s9-st-list li{padding:9px 14px;font-size:13px;color:#374151;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+    #s9-vw-id4-page .s9-st-list li:last-child{border-bottom:none}
+    #s9-vw-id4-page .s9-st-list li b{font-family:var(--med);color:#1f2937}
+    #s9-vw-id4-page .s9-st-pri{font-family:var(--med);font-size:11px;padding:1px 8px;border-radius:20px;background:#c7a54b;color:#fff;white-space:nowrap}
+    #s9-vw-id4-page .s9-st-pri.p2{background:#9aa3ad}
+    #s9-vw-id4-page .s9-st-pri.p3{background:#c3c9d0}
+    #s9-vw-id4-page .s9-st-req{display:flex;flex-wrap:wrap;gap:6px}
+    #s9-vw-id4-page .s9-st-b{display:inline-block;font-family:var(--med);font-size:12px;padding:3px 10px;border-radius:20px;background:#eef1f0;color:#4b5563;white-space:nowrap}
+    #s9-vw-id4-page .s9-st-b.new{background:#e6eef5;color:#2f5a7a}
+    #s9-vw-id4-page .s9-st-b.mid{background:#fff3cd;color:#8a6d2f}
+    #s9-vw-id4-page .s9-st-b.ok{background:#e3f0e9;color:#0b5d3b}
+    #s9-vw-id4-page .s9-st-b.off{background:#f3f1ec;color:#8a949e}
+    #s9-vw-id4-page .s9-st-note{margin-top:8px;font-size:12.5px;color:#6b7280;line-height:1.6;word-break:keep-all}
+    #s9-vw-id4-page table.s9-st-tbl{min-width:640px}
+    #s9-vw-id4-page table.s9-st-tbl td{font-size:13px;vertical-align:top;padding:10px 14px}
+    #s9-vw-id4-page table.s9-st-tbl td:first-child{color:#6b7280;font-family:inherit;white-space:nowrap}
+    #s9-vw-id4-page .s9-st .s9-sub-lock{margin-top:4px}
+    /* [261227] 직접 등록 제안 폼 · 회원 제안 표시 */
+    #s9-vw-id4-page .s9-st-b.mem{background:#e8e4f7;color:#4c3d8f}
+    #s9-vw-id4-page .s9-st-b.rew{background:#fde9c9;color:#9a5b00;margin-left:4px}
+    #s9-vw-id4-page .s9-st-tag{display:inline-block;font-family:var(--med);font-size:11px;padding:1px 7px;border-radius:20px;background:#e8e4f7;color:#4c3d8f;margin-right:6px;vertical-align:middle}
+    #s9-vw-id4-page .s9-st-sub{font-size:11.5px;margin-top:3px;line-height:1.45}
+    #s9-vw-id4-page tr.s9-st-mem td{background:#faf9fe}
+    #s9-vw-id4-page .s9-ctb{border:1px solid rgba(11,93,59,.16);border-radius:12px;padding:14px 16px 12px;background:#fbfdfc}
+    #s9-vw-id4-page .s9-ctb-car{font-size:12.5px;color:#4b5563;margin-bottom:10px}
+    #s9-vw-id4-page .s9-ctb-car b{font-family:var(--med);color:var(--green-dark)}
+    #s9-vw-id4-page .s9-ctb-row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:10px}
+    #s9-vw-id4-page .s9-ctb label{display:flex;flex-direction:column;gap:4px;font-family:var(--med);font-size:12px;color:#6b7280;flex:1 1 180px;min-width:0}
+    #s9-vw-id4-page .s9-ctb label.s9-ctb-h{flex:0 0 110px}
+    #s9-vw-id4-page .s9-ctb label.s9-ctb-memo{flex:1 1 420px}
+    #s9-vw-id4-page .s9-ctb input,#s9-vw-id4-page .s9-ctb select{font-family:inherit;font-size:13.5px;color:#1f2937;padding:9px 11px;border:1px solid #d6dbe0;border-radius:8px;background:#fff;outline:none;width:100%;box-sizing:border-box}
+    #s9-vw-id4-page .s9-ctb input:focus,#s9-vw-id4-page .s9-ctb select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,93,59,.12)}
+    #s9-vw-id4-page .s9-ctb-send{font-family:var(--bold);font-size:13.5px;color:#fff;background:var(--green);border:none;border-radius:8px;padding:10px 18px;cursor:pointer;white-space:nowrap;transition:.14s}
+    #s9-vw-id4-page .s9-ctb-send:hover{background:var(--green-dark)}
+    #s9-vw-id4-page .s9-ctb-send:disabled{background:#c3c9d0;cursor:default}
+    #s9-vw-id4-page .s9-ctb-foot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#8a949e;line-height:1.5}
+    #s9-vw-id4-page .s9-ctb-msg{font-family:var(--med);color:var(--green-dark)}
+    #s9-vw-id4-page .s9-ctb-msg.bad{color:#b91c1c}
+    #s9-vw-id4-page .s9-fbrow td:first-child{color:#374151}
+    #s9-vw-id4-page .s9-fbtag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;background:#fff3cd;color:#8a6d2f;border:1px solid #efd9a4;font-size:10.5px;font-family:var(--med);vertical-align:middle;white-space:nowrap}
+    #s9-vw-id4-page .s9-fbrow .s9-time{color:#8a6d2f}
+    #s9-vw-id4-page .s9-s9h{display:block;font-size:10.5px;color:#0b5d3b;margin-top:2px;white-space:nowrap}
     #s9-vw-id4-page .s9-grp:hover td{background:#e3efe7}
     #s9-vw-id4-page .s9-cr{display:inline-block;width:13px;font-size:10px;color:var(--green);transition:transform .15s;transform:rotate(0deg)}
     #s9-vw-id4-page .s9-grp.open .s9-cr{transform:rotate(90deg)}
@@ -630,14 +790,7 @@
     #s9-vw-id4-page .s9-ki-empty{padding:22px 18px;color:#9aa3ad;font-size:13px}
     #s9-vw-id4-page .s9-ki-panel{padding:14px 18px}
     @media (max-width:640px){ #s9-vw-id4-page .s9-ki-strip{margin:12px 14px 6px} #s9-vw-id4-page .s9-ki-body{grid-template-columns:1fr;gap:2px 0} #s9-vw-id4-page .s9-ki-body dt{margin-top:6px} }
-    /* ── [VW] 목록 표: 열 비율 고정 · 한 줄 정렬 — 배기량·출력·연식·연료·데이터는 줄바꿈 없음, 모델·엔진코드는 단어 단위로만 줄바꿈. 1000px 미만이면 표만 가로 스크롤 ── */
-    /* ── [2026-11-23] 벤츠(11-09) 화면 변경 이식: 긴 모델명 제목 · 작업시간 줄바꿈 금지 · 연료 버튼 홀수 정렬 ── */
-    #s9-vw-id4-page .s9-title{word-break:keep-all;overflow-wrap:anywhere}
-    #s9-vw-id4-page .s9-title.s9-long{font-size:clamp(22px,2.5vw,30px);line-height:1.2}
-    #s9-vw-id4-page tbody td{word-break:keep-all}
-    #s9-vw-id4-page .s9-time{white-space:nowrap}
-    #s9-vw-id4-page .s9-hero .s9-fuel-grid.s9-odd .s9-fuel-btn:first-child{grid-column:1 / -1}   /* 연료 버튼이 홀수면 '전체'를 한 줄로 */
-    /* [2026-11-09 벤츠 2판] 메인 모델 표 — 모든 칸 한 줄 고정(모델명 포함), 데이터 배지는 모델명 아래 줄(데이터 칸 제거, 7칸→6칸), 칸 여백 12px */
+    /* [2026-11-24] 메인 모델 표 — 벤츠 E클래스 1109판 이식: 모든 칸 한 줄 고정, 데이터 배지는 모델명 아래 줄(데이터 칸 제거, 7칸→6칸), 칸 여백 12px */
     #s9-vw-id4-page #s9Browse table{min-width:640px}
     #s9-vw-id4-page #s9Browse thead th,#s9-vw-id4-page #s9Browse tbody td{padding-left:12px;padding-right:12px;white-space:nowrap}
     #s9-vw-id4-page #s9Browse tbody td{padding-top:8px;padding-bottom:8px;vertical-align:middle}
@@ -647,9 +800,130 @@
     #s9-vw-id4-page #s9Browse .s9-pills{display:flex;flex-wrap:nowrap;gap:4px;margin-top:5px}
     #s9-vw-id4-page #s9Browse .s9-pill{margin-right:0;white-space:nowrap;text-align:center;font-size:10.5px;padding:1px 6px;line-height:1.5}
     #s9-vw-id4-page #s9Browse tr.s9-empty-row td{white-space:normal}
-    /* [VW] 세대 수가 적은 차종(1~4개): 모바일에서 사이드바 빈 공간 제거 */
-    @media(max-width:960px){
-      #s9-vw-id4-page .s9-sidebar{min-height:0}
-      #s9-vw-id4-page .s9-layout{min-height:0}
-    }
+    /* 긴 모델명 축소 · 한글 줄바꿈 · 연료 버튼 홀수 · 세대 수가 적을 때 모바일 빈 사이드바 (벤츠 페이지 보완 이식) */
+    #s9-vw-id4-page .s9-title{word-break:keep-all;overflow-wrap:anywhere}
+    #s9-vw-id4-page .s9-title.s9-long{font-size:clamp(22px,2.5vw,30px);line-height:1.2}
+    #s9-vw-id4-page tbody td{word-break:keep-all}
+    #s9-vw-id4-page .s9-time{white-space:nowrap}
+    #s9-vw-id4-page .s9-hero .s9-fuel-grid.s9-odd .s9-fuel-btn:first-child{grid-column:1 / -1}
+    @media(max-width:960px){ #s9-vw-id4-page .s9-layout{min-height:0} #s9-vw-id4-page .s9-sidebar{min-height:0} }
   
+
+    /* ── [구독 R&D 2026-12-21] 4시리즈: 구독자 전용 잠금 안내 · 구독 결제 옆 창 · 구독자 로그인 ── */
+    #s9-vw-id4-page .s9-sub-wrap{padding:22px 18px}
+    #s9-vw-id4-page .s9-sub-lock{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:18px 20px;border:1px solid #e9dcb6;border-top:3px solid #C6A15B;border-radius:10px;background:#fff8e8;color:#0F3D2E;text-align:left;cursor:pointer;font:inherit;line-height:1.4;box-shadow:none;transition:background .15s,box-shadow .15s}
+    #s9-vw-id4-page .s9-sub-lock:hover,#s9-vw-id4-page .s9-sub-lock:focus-visible{background:#fff3d6;box-shadow:0 4px 14px rgba(15,61,46,.10);outline:none}
+    #s9-vw-id4-page .s9-sub-ic{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #e9dcb6;display:flex;align-items:center;justify-content:center;font-size:17px}
+    #s9-vw-id4-page .s9-sub-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+    #s9-vw-id4-page .s9-sub-tx b{font-family:'GmarketSansMedium',sans-serif;font-weight:normal;font-size:15.5px;color:#0F3D2E;word-break:keep-all}
+    #s9-vw-id4-page .s9-sub-tx small{font-size:12.5px;color:#7a6a3a}
+    #s9-vw-id4-page .s9-sub-go{flex:none;padding:10px 16px;border-radius:8px;background:#0F3D2E;color:#fff;font-family:'GmarketSansMedium',sans-serif;font-size:13.5px;white-space:nowrap}
+    #s9-vw-id4-page .s9-empty-row .s9-sub-lock{max-width:640px;margin:0 auto}
+    #s9-vw-id4-page .s9-tab .c.s9-lockc{background:#fff3d6;color:#8a6d1f;padding:1px 6px}
+    #s9-vw-id4-page .s9-sub-state{padding:20px;border:1px solid #e5e7eb;border-top:3px solid #C6A15B;border-radius:10px;background:#fafaf7;color:#374151;line-height:1.5}
+    #s9-vw-id4-page .s9-sub-state b{display:block;font-family:'GmarketSansMedium',sans-serif;font-weight:normal;font-size:15.5px;color:#0F3D2E}
+    #s9-vw-id4-page .s9-sub-state p{margin:4px 0 0;font-size:13px;color:#6b7280}
+    #s9-vw-id4-page .s9-sub-statebtn{display:inline-block;margin-top:12px;padding:9px 16px;border-radius:8px;border:1px solid #0F3D2E;background:#fff;color:#0F3D2E !important;font:inherit;font-size:13.5px;text-decoration:none !important;cursor:pointer}
+    @media(max-width:640px){ #s9-vw-id4-page .s9-sub-wrap{padding:14px 10px} #s9-vw-id4-page .s9-sub-lock{flex-wrap:wrap;padding:14px} #s9-vw-id4-page .s9-sub-ic{display:none} #s9-vw-id4-page .s9-sub-go{width:100%;text-align:center} }
+    .s9-sub-ov{position:fixed;inset:0;z-index:100002;display:none;background:rgba(15,23,42,0);transition:background .22s ease}
+    .s9-sub-ov.on{display:block}
+    .s9-sub-ov.in{background:rgba(15,23,42,.45)}
+    .s9-sub-ov .s9-sub-drawer{position:absolute;top:0;right:0;bottom:0;width:420px;max-width:92vw;box-sizing:border-box;background:#fff;box-shadow:-14px 0 40px rgba(0,0,0,.2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease;font-family:'GmarketSansMedium','Pretendard Variable',Pretendard,system-ui,sans-serif;color:#1f2937;text-align:left;line-height:1.5}
+    .s9-sub-ov.in .s9-sub-drawer{transform:translateX(0)}
+    .s9-sub-ov .s9-sub-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#0F3D2E}
+    .s9-sub-ov .s9-sub-eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.14em;color:#C6A15B}
+    .s9-sub-ov .s9-sub-x{all:unset;box-sizing:border-box;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+    .s9-sub-ov .s9-sub-x:hover,.s9-sub-ov .s9-sub-x:focus-visible{background:rgba(255,255,255,.14)}
+    .s9-sub-ov .s9-sub-body{flex:1;overflow:auto;padding:24px 22px 12px}
+    .s9-sub-ov .s9-sub-ttl{margin:0 0 8px;padding:0;font-family:'GmarketSansBold','GmarketSansMedium',sans-serif;font-weight:normal;font-size:20px;line-height:1.35;color:#0F3D2E;word-break:keep-all}
+    .s9-sub-ov .s9-sub-lead{margin:0 0 18px;padding:0;font-size:13.5px;color:#6b7280}
+    .s9-sub-ov .s9-sub-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .s9-sub-ov .s9-sub-list li{margin:0;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-direction:column;gap:2px;background:#fff}
+    .s9-sub-ov .s9-sub-list li.on{border-color:#C6A15B;background:#fff8e8}
+    .s9-sub-ov .s9-sub-list b{font-weight:normal;font-size:14.5px;color:#0F3D2E}
+    .s9-sub-ov .s9-sub-list span{font-size:12.5px;color:#6b7280}
+    .s9-sub-ov .s9-sub-foot{flex:none;padding:14px 22px 18px;border-top:1px solid #eef1f0;background:#fff}
+    .s9-sub-ov .s9-sub-me{margin:0 0 10px;padding:0;font-size:13px;color:#0F3D2E;word-break:break-all}
+    .s9-sub-ov .s9-sub-pay{all:unset;display:block;box-sizing:border-box;width:100%;padding:15px 16px;border-radius:10px;background:#0F3D2E;color:#fff !important;font-family:inherit;font-size:15.5px;line-height:1.4;text-align:center;text-decoration:none !important;cursor:pointer}
+    .s9-sub-ov .s9-sub-pay:hover,.s9-sub-ov .s9-sub-pay:focus-visible{background:#14523d;outline:2px solid #C6A15B;outline-offset:2px}
+    .s9-sub-ov .s9-sub-ask{all:unset;display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:12px 16px;border-radius:10px;border:1px solid #cbd5d1;background:#fff;color:#0F3D2E !important;font-family:inherit;font-size:14px;line-height:1.4;text-align:center;cursor:pointer}
+    .s9-sub-ov .s9-sub-ask:hover,.s9-sub-ov .s9-sub-ask:focus-visible{background:#f3f6f4;outline:2px solid #C6A15B;outline-offset:2px}
+    .s9-sub-ov .s9-sub-ask[disabled]{opacity:.6;cursor:default}
+    .s9-sub-ov .s9-sub-msg{margin:10px 0 0;padding:0;min-height:18px;font-size:13px;line-height:1.5;color:#0F3D2E;text-align:center;word-break:keep-all}
+    .s9-sub-ov .s9-sub-msg:empty{display:none}
+    .s9-sub-ov .s9-sub-links{margin:12px 0 0;padding:0;display:flex;justify-content:center;gap:16px;font-size:12.5px}
+    .s9-sub-ov .s9-sub-links a,.s9-sub-ov .s9-sub-links button{all:unset;color:#0b5d3b !important;text-decoration:underline !important;cursor:pointer;font-family:inherit;font-size:12.5px}
+    .s9-sub-ov .s9-sub-note{margin:10px 0 0;padding:0;font-size:12px;color:#9aa3ad;text-align:center}
+    @media(prefers-reduced-motion:reduce){ .s9-sub-ov,.s9-sub-ov .s9-sub-drawer{transition:none} }
+    /* 구독자 로그인 창 · 회원 상태 줄 (5시리즈 스타일에서 가져옴) */
+.s9-lock-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.s9-lock-pay,.s9-lock-open{display:inline-flex;align-items:center;padding:7px 16px;border-radius:5px;background:#c7a54b;border:1px solid #c7a54b;color:#111827 !important;font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;text-decoration:none !important;cursor:pointer;white-space:nowrap}
+.s9-lock-pay:hover,.s9-lock-open:hover{background:#a8862d;border-color:#a8862d;color:#fff !important}
+.s9-lock-ask{display:inline-flex;align-items:center;padding:7px 14px;border-radius:5px;background:#fff;border:1px solid #0b5d3b;color:#073f2a !important;font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;text-decoration:none !important;white-space:nowrap}
+.s9-lock-ask:hover{background:#0b5d3b;color:#fff !important}
+.s9-mbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding:8px 22px;border-bottom:1px solid #e5e7eb;background:#fafaf7;font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;color:#374151}
+.s9-mbar-tx b{color:#073f2a}
+.s9-mbar-btn,.s9-lock-login{display:inline-flex;align-items:center;padding:6px 12px;border-radius:5px;border:1px solid #0b5d3b;background:#0b5d3b;color:#fff !important;font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;text-decoration:none !important;cursor:pointer;white-space:nowrap}
+.s9-mbar-btn:hover,.s9-lock-login:hover{background:#073f2a;border-color:#073f2a}
+.s9-mbar-out{padding:6px 10px;border-radius:5px;border:1px solid #d1d5db;background:#fff;color:#374151;font-size:12px;cursor:pointer}
+.s9-mlogin{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(17,24,39,.45);padding:16px}
+.s9-mlogin[hidden]{display:none}
+.s9-mlogin-box{width:100%;max-width:380px;background:#fff;border-radius:10px;border-top:4px solid #c7a54b;padding:22px 22px 16px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1f2937}
+.s9-mlogin-h{display:block;font-family:'GmarketSansMedium','Pretendard',sans-serif;font-size:17px;color:#073f2a;margin-bottom:6px}
+.s9-mlogin-p,.s9-mlogin-help{font-size:12.5px;line-height:1.6;color:#4b5563;margin:0 0 12px}
+.s9-mlogin-help{margin:12px 0 0}
+.s9-mlogin-help a{color:#0b5d3b}
+.s9-mlogin label{display:block;font-size:13px;margin-bottom:10px;color:#374151}
+.s9-mlogin input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:14px}
+.s9-mlogin input:focus{outline:none;border-color:#0b5d3b;box-shadow:0 0 0 2px rgba(11,93,59,.15)}
+.s9-mlogin-err{min-height:18px;font-size:12.5px;color:#b91c1c}
+.s9-mlogin .s9-lock-pay{border:0;cursor:pointer}
+.s9-mlogin .s9-lock-pay[disabled]{opacity:.6;cursor:default}
+.s9-mlogin .s9-lock-ask{cursor:pointer}
+@media (max-width:640px){.s9-mbar{padding:8px 12px;justify-content:space-between}}
+#s9-vw-id4-page .s9-mlogin{position:fixed !important;inset:0 !important;z-index:2147483000 !important;display:flex !important;align-items:center !important;justify-content:center !important;background:rgba(10,20,15,.55) !important;padding:16px !important;margin:0 !important}
+#s9-vw-id4-page .s9-mlogin[hidden]{display:none !important}
+#s9-vw-id4-page .s9-mlogin-box{display:block !important;width:100% !important;max-width:420px !important;max-height:calc(100vh - 32px) !important;overflow:auto !important;background:#fff !important;border-radius:14px !important;border:0 !important;border-top:5px solid #c7a54b !important;padding:28px 28px 22px !important;margin:0 !important;box-shadow:0 18px 48px rgba(0,0,0,.28) !important;font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif !important;text-align:left !important;color:#1f2937 !important}
+#s9-vw-id4-page .s9-mlogin-h{display:block !important;font-family:'GmarketSansBold','Pretendard',sans-serif !important;font-size:20px !important;line-height:1.35 !important;color:#073f2a !important;margin:0 0 8px !important}
+#s9-vw-id4-page .s9-mlogin-p{display:block !important;font-size:13.5px !important;line-height:1.65 !important;color:#4b5563 !important;margin:0 0 20px !important;padding:0 !important}
+#s9-vw-id4-page .s9-mlogin label{display:block !important;font-size:13.5px !important;font-weight:600 !important;color:#374151 !important;margin:0 0 14px !important;padding:0 !important}
+#s9-vw-id4-page .s9-mlogin input{display:block !important;width:100% !important;max-width:100% !important;height:46px !important;box-sizing:border-box !important;margin:6px 0 0 !important;padding:0 14px !important;border:1px solid #cbd5d1 !important;border-radius:8px !important;background:#fff !important;font-size:15px !important;color:#111827 !important;font-family:inherit !important;box-shadow:none !important}
+#s9-vw-id4-page .s9-mlogin input:focus{outline:none !important;border-color:#0b5d3b !important;box-shadow:0 0 0 3px rgba(11,93,59,.15) !important}
+#s9-vw-id4-page .s9-mlogin-err{display:block !important;min-height:20px !important;margin:0 0 6px !important;font-size:13px !important;color:#b91c1c !important}
+#s9-vw-id4-page .s9-mlogin .s9-lock-btns{display:flex !important;flex-direction:column !important;gap:8px !important;margin:4px 0 0 !important;padding:0 !important}
+#s9-vw-id4-page .s9-mlogin button.s9-lock-pay,#s9-vw-id4-page .s9-mlogin a.s9-lock-pay{display:flex !important;align-items:center !important;justify-content:center !important;width:100% !important;height:50px !important;padding:0 16px !important;margin:0 !important;border:0 !important;border-radius:10px !important;background:#0b5d3b !important;color:#fff !important;font-family:'GmarketSansMedium','Pretendard',sans-serif !important;font-size:16px !important;cursor:pointer !important;text-decoration:none !important;opacity:1 !important}
+#s9-vw-id4-page .s9-mlogin button.s9-lock-pay:hover{background:#073f2a !important}
+#s9-vw-id4-page .s9-mlogin button.s9-lock-pay[disabled]{opacity:.6 !important;cursor:default !important}
+#s9-vw-id4-page .s9-mlogin button.s9-lock-ask{display:flex !important;align-items:center !important;justify-content:center !important;width:100% !important;height:44px !important;padding:0 16px !important;margin:0 !important;border:1px solid #d1d5db !important;border-radius:10px !important;background:#fff !important;color:#4b5563 !important;font-size:14.5px !important;cursor:pointer !important}
+#s9-vw-id4-page .s9-mlogin button.s9-lock-ask:hover{background:#f3f4f6 !important}
+#s9-vw-id4-page .s9-mlogin-help{display:block !important;margin:16px 0 0 !important;padding:14px 0 0 !important;border-top:1px solid #eef0ef !important;font-size:12.5px !important;line-height:1.6 !important;color:#6b7280 !important;text-align:center !important}
+#s9-vw-id4-page .s9-mlogin-help a{color:#0b5d3b !important;font-weight:600 !important;text-decoration:underline !important}
+@media (max-width:480px){#s9-vw-id4-page .s9-mlogin-box{padding:22px 18px 18px !important}#s9-vw-id4-page .s9-mlogin-h{font-size:18px !important}}
+#s9-vw-id4-page .s9-mlogin-tmp{display:inline-block;padding:0 8px;border-radius:4px;background:#fff3cd;color:#073f2a;font-size:15px;letter-spacing:1px}
+
+/* [2026-12-22 가독성] 회원 줄(구독자 로그인·비밀번호 바꾸기)이 잘 보이게 — 위쪽 초기화 규칙(#… *{padding:0}, #… button{background:none})에 지워지던 모양을 다시 줌 */
+#s9-vw-id4-page .s9-mbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 22px;background:#fff8e8;border-bottom:2px solid #C6A15B;font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.5;color:#0F3D2E}
+#s9-vw-id4-page .s9-mbar .s9-mbar-tx{flex:1 1 240px;min-width:0;word-break:keep-all}
+#s9-vw-id4-page .s9-mbar .s9-mbar-tx b{color:#073f2a;font-weight:700}
+#s9-vw-id4-page .s9-mbar .s9-mbar-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:8px;border:1px solid #0F3D2E;background:#0F3D2E;color:#fff !important;font-family:'GmarketSansMedium','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.2;white-space:nowrap;text-decoration:none !important;cursor:pointer}
+#s9-vw-id4-page .s9-mbar .s9-mbar-btn:hover,#s9-vw-id4-page .s9-mbar .s9-mbar-btn:focus-visible{background:#14523d;outline:2px solid #C6A15B;outline-offset:2px}
+#s9-vw-id4-page .s9-mbar .s9-mbar-out{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:8px;border:1px solid #0F3D2E;background:#fff;color:#0F3D2E;font-family:inherit;font-size:14px;line-height:1.2;white-space:nowrap;cursor:pointer}
+#s9-vw-id4-page .s9-mbar .s9-mbar-out:hover,#s9-vw-id4-page .s9-mbar .s9-mbar-out:focus-visible{background:#f3f6f4;outline:2px solid #C6A15B;outline-offset:2px}
+@media (max-width:640px){#s9-vw-id4-page .s9-mbar{padding:10px 12px;font-size:14px}#s9-vw-id4-page .s9-mbar .s9-mbar-btn,#s9-vw-id4-page .s9-mbar .s9-mbar-out{flex:1 1 auto}}
+/* [2026-12-22 가독성] 잠금 안내: '여기를 누르면 구독 안내 창이 열립니다'를 크게 */
+#s9-vw-id4-page .s9-sub-lock .s9-sub-tx{gap:5px}
+#s9-vw-id4-page .s9-sub-lock .s9-sub-tx small{font-size:14.5px;line-height:1.45;color:#0F3D2E;font-weight:600;word-break:keep-all}
+#s9-vw-id4-page .s9-sub-lock .s9-sub-go{font-size:14px}
+/* [2026-12-22] 작업시간·매뉴얼 표: 작업방법과 특이사항을 한 칸으로 합치고 그 자리에 가격 칸 */
+#s9-vw-id4-page .s9-labor-tbl td.s9-pricecell{text-align:center;white-space:nowrap}
+#s9-vw-id4-page .s9-labor-tbl .s9-mcell{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#s9-vw-id4-page .s9-labor-tbl .s9-mcell .s9-mbtns{flex-wrap:wrap}
+/* [2026-12-22] 트러블노트: 제목·증상은 공개, 원인·해결은 카드 안에서 구독 안내 */
+#s9-vw-id4-page .s9-ki-lockrow{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:11px 14px;border:1px dashed #d9c48a;border-radius:8px;background:#fff8e8;color:#0F3D2E;font-family:var(--med);font-size:13.5px;line-height:1.45;text-align:left;word-break:keep-all}
+#s9-vw-id4-page button.s9-ki-lockrow{cursor:pointer}
+#s9-vw-id4-page button.s9-ki-lockrow:hover,#s9-vw-id4-page button.s9-ki-lockrow:focus-visible{background:#fff3d6;border-style:solid;outline:none}
+#s9-vw-id4-page .s9-ki-lockrow .tx{flex:1}
+#s9-vw-id4-page .s9-ki-lockrow .go{flex:none;padding:7px 13px;border-radius:7px;background:#0F3D2E;color:#fff;font-size:13px;white-space:nowrap}
+/* [2026-12-23] 구독자 로그인: 비밀번호 다시 정하기(메일 인증번호) */
+#s9-vw-id4-page .s9-mlogin .s9-mlogin-link{display:inline !important;width:auto !important;height:auto !important;padding:0 !important;margin:0 !important;border:0 !important;background:none !important;color:#0b5d3b !important;font:inherit !important;font-weight:700 !important;text-decoration:underline !important;cursor:pointer !important}
+#s9-vw-id4-page .s9-mlogin .s9-mlogin-help{font-size:13px !important;line-height:1.65 !important}
