@@ -17,7 +17,7 @@
   var V='20261229a';   // 버전표를 읽지 못했을 때 쓰는 값 (평소에는 버전표의 v)
   var VS={ 'polo':'20261229a', 'golf':'20261229a', 'jetta':'20261229a', 'passat':'20261229a', 'cc_arteon':'20261229a', 'phaeton':'20261229a', 'troc':'20261229a', 'tiguan':'20261229a', 'touareg':'20261229a', 'atlas':'20261229a', 'id4':'20261229a', 'id5':'20261229a', 'beetle':'20261229a', 'scirocco':'20261229a', 'eos':'20261229a' };
   // 버전표의 ref(커밋 SHA 40자)가 있으면 차종 번들(css/js)과 선택 화면은 @main 이 아니라 그 커밋에서 받음 (jsDelivr 가 영구 캐시 → 퍼지 불필요)
-  var REF='';   // 버전표를 읽지 못했을 때 쓰는 커밋 (평소에는 버전표의 ref). 비어 있으면 @main
+  var REF='641f62641d50716a62b106c8232a7b5fc985f902';   // 버전표를 읽지 못했을 때 쓰는 커밋 (평소에는 버전표의 ref). 비어 있으면 @main
   // 버전표는 Supabase(page-versions, 캐시 없음)에서 먼저 읽고, 안 되면 jsDelivr 의 versions.json, 그것도 안 되면 위 내장값
   var VER_API='https://sdzcpjogqvhqkrbvzoxx.supabase.co/functions/v1/page-versions?key=vw';
   function base(){ return (REF && !window.S9_VW_CDN) ? ('https://cdn.jsdelivr.net/gh/s9aauto/vw@'+REF+'/pages/') : CDN; }
